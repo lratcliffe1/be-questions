@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "j8V0inyUC8E=",
+  "success": true,
+  "projectFilePath": "D:\\PreciPoint-repos\\BackendInterview\\Questions\\2-FEATURE_Request-Control\\src\\PreciStreaming\\PreciStreaming\\PreciStreaming.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Antonio\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.5\\microsoft.entityframeworkcore.10.0.5.nupkg.sha512",
+    "C:\\Users\\Antonio\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.5\\microsoft.entityframeworkcore.abstractions.10.0.5.nupkg.sha512",
+    "C:\\Users\\Antonio\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.5\\microsoft.entityframeworkcore.analyzers.10.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}
