@@ -1,53 +1,58 @@
 interface ThirdPartyApiUser {
-  id?: string | undefined | null;
-  names?: string[] | undefined | null;
-  email?: string | undefined | null;
-  roles?: ('admin' | 'other')[] | undefined | null;
+	id?: string | undefined | null;
+	names?: string[] | undefined | null;
+	email?: string | undefined | null;
+	roles?: ("admin" | "other")[] | undefined | null;
 }
 
 interface ThirdPartyResponse {
-  data?: ThirdPartyApiUser[] | undefined;
-  error?: string | undefined;
+	data?: ThirdPartyApiUser[] | undefined;
+	error?: string | undefined;
 }
 
 interface User {
-  id: string;
-  firstName?: string;
-  secondName?: string;
-  email?: string;
-  isAdmin: boolean;
+	id: string;
+	firstName?: string;
+	secondName?: string;
+	email?: string;
+	isAdmin: boolean;
 }
 
 /**
  * Transforms a third party API response into a list of clean user objects.
- * 
+ *
  * @param response The raw JSON response from the third party API.
  * @returns A list of users formatted for the UI.
  */
 export function transformResponse(response: ThirdPartyResponse): User[] {
-  /**
-   * TODO: Refactor this function to be correct, type-safe, robust, and idiomatic.
-   * - Identify and fix logical bugs in the existing implementation.
-   * - Remove unsafe TypeScript patterns.
-   * - Ensure the code handles edge cases like missing or malformed input data.
-   * - Improve readability using modern ES6+ features.
-   */
-  const resUsers = response.data as ThirdPartyApiUser[];
-  const outputUsers = [];
+	if (response.error) {
+		return [];
+	}
 
-  for (let i = 0; i < resUsers.length; i++) {
-    const user = resUsers[i]!;
-    const firstName = user.names![0]! || '';
-    const secondName = user.names![1]! || '';
-    const isAdmin = user.names?.indexOf("Admin") ? true : false;
+	const users = response.data ?? [];
 
-    outputUsers.push({
-      id: user.id,
-      firstName: firstName,
-      lastName: secondName,
-      isAdmin
-    } as any);
-  }
+	return users.flatMap((user): User[] => {
+		const id = user.id?.trim();
 
-  return outputUsers;
+		// Invalid records are dropped because User.id is required.
+		if (!id) {
+			return [];
+		}
+
+		const [rawFirstName, rawSecondName] = user.names ?? [];
+		const firstName = rawFirstName?.trim();
+		const secondName = rawSecondName?.trim();
+		const email = user.email?.trim();
+		const isAdmin = (user.roles ?? []).includes("admin");
+
+		return [
+			{
+				id,
+				isAdmin,
+				...(firstName ? { firstName } : {}),
+				...(secondName ? { secondName } : {}),
+				...(email ? { email } : {}),
+			},
+		];
+	});
 }
