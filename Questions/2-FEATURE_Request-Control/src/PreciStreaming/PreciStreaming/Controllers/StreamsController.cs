@@ -1,23 +1,19 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using PreciStreaming.Application.Services;
 
 namespace PreciStreaming.Controllers;
 
 /// <summary>
 /// Controller for managing WebRTC streams.
 /// </summary>
+/// <remarks>
+/// Initializes a new instance of the <see cref="StreamsController"/> class.
+/// </remarks>
 [ApiController]
 [Route("api/[controller]")]
-public class StreamsController : ControllerBase
+public class StreamsController(IStreamsService streamService) : ControllerBase
 {
-    // Note to candidate: You can inject IMediator or a custom Service interface here.
-    // private readonly IMediator _mediator;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="StreamsController"/> class.
-    /// </summary>
-    public StreamsController()
-    {
-    }
+    private readonly IStreamsService streamService = streamService;
 
     /// <summary>
     /// Requests remote control for a specific stream.
@@ -28,9 +24,7 @@ public class StreamsController : ControllerBase
     [HttpPost("{streamId:guid}/request-control")]
     public async Task<IActionResult> RequestRemoteControl(Guid streamId, CancellationToken cancellationToken)
     {
-        // TODO 1: Implement this endpoint.
-        // Delegate the business logic to a MediatR command OR a dedicated Service.
-
-        throw new NotImplementedException("Candidate implementation goes here.");
+        await streamService.RequestRemoteControl(streamId, cancellationToken);
+        return NoContent();
     }
 }
