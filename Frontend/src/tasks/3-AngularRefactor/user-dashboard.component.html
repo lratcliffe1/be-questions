@@ -1,0 +1,47 @@
+<div class="dashboard">
+	<h1>User Management</h1>
+
+	<div class="filters">
+		<input type="text" placeholder="Filter by name..." [formControl]="filterControl" />
+		<button (click)="refreshData()">Refresh Data</button>
+	</div>
+
+	<div *ngIf="loading$ | async">Loading users...</div>
+
+	<div *ngIf="error$ | async as error" class="error">
+		{{ error }}
+	</div>
+
+	<table *ngIf="!(loading$ | async) && !(error$ | async)">
+		<thead>
+			<tr>
+				<th>Name</th>
+				<th>Email</th>
+				<th>Role</th>
+				<th>Status</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr *ngFor="let user of filteredUsers$ | async">
+				<td>{{ user.name }}</td>
+				<td>{{ user.email }}</td>
+				<td>
+					<span [class.badge-admin]="user.role === 'admin'">
+						{{ user.role | uppercase }}
+					</span>
+				</td>
+				<td>
+					<select [value]="user.status" (change)="updateStatus(user, $event)">
+						<option value="active">active</option>
+						<option value="inactive">inactive</option>
+					</select>
+				</td>
+				<td>
+					<button (click)="deleteUser(user.id)">Delete</button>
+					<button *ngIf="user.role === 'admin'" (click)="resetPassword(user.email)">Reset Password</button>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
